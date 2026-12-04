@@ -27,13 +27,13 @@ spec:
     worker:
       replicaCount: 1
     browser:
-      replicaCount: 7
+      replicaCount: 6
       resources:
         requests:
           cpu: 50m
-          memory: 512Mi
+          memory: 768Mi
         limits:
-          memory: 1024Mi
+          memory: 1.5Gi
 
     ingress:
       enabled: false
