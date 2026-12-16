@@ -76,7 +76,7 @@ spec:
       namespace: open-webui
     - kind: HelmRelease
       name: "*"
-      namespace: simple-core
+      namespace: simple-console
     - kind: HelmRelease
       name: "*"
       namespace: simple-gemini

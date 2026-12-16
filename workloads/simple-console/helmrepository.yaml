@@ -1,8 +1,8 @@
 apiVersion: source.toolkit.fluxcd.io/v1
 kind: HelmRepository
 metadata:
-  name: simple-core
-  namespace: simple-core
+  name: simple-console
+  namespace: simple-console
 spec:
   type: oci
   interval: 5m

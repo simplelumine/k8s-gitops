@@ -3,7 +3,7 @@ kind: Kustomization
 resources:
   - open-webui
   - simple-gemini
-  - simple-core
+  - simple-console
   - simple-cli
   - simple-home
   - simple-docs

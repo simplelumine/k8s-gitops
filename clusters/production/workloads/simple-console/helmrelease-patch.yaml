@@ -1,8 +1,8 @@
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
-  name: simple-core
-  namespace: simple-core
+  name: simple-console
+  namespace: simple-console
 spec:
   values:
     imagePullSecrets:
@@ -10,47 +10,48 @@ spec:
 
     ingress:
       enabled: true
-      hosts:
-        api: api.simplelumine.dev
-        console: console.simplelumine.dev
+      className: traefik
+      host: console.simplelumine.dev
       tls:
-        secretName: simple-core-tls
+        secretName: console-simplelumine-dev-tls
 
     console:
+      probes:
+        enabled: true
       oidc:
         issuerUrl: "https://id.simplelumine.dev"
-        clientId: "simple-core"
-        existingSecret: "simple-core-secrets"
+        clientId: "simple-console"
+        existingSecret: "simple-console-secrets"
         secretKey: "OIDC_CLIENT_SECRET"
       recaptcha:
         enabled: true
         siteKey: "6Ldczp8tAAAAAI3v636iG49I2Aahdi4PMjgMeN4H"
         projectId: "identity-sec-839102"
-        existingSecret: "simple-core-secrets"
+        existingSecret: "simple-console-secrets"
         secretKey: "RECAPTCHA_API_KEY"
       stripe:
         enabled: true
-        existingSecret: "simple-core-secrets"
+        existingSecret: "simple-console-secrets"
         secretKeyName: "STRIPE_SECRET_KEY"
         webhookSecretKeyName: "STRIPE_WEBHOOK_SECRET"
 
     simpleGemini:
       url: "http://simple-gemini-worker.simple-gemini:8080"
-      existingSecret: "simple-core-secrets"
+      existingSecret: "simple-console-secrets"
       secretKey: "SIMPLE_GEMINI_KEY"
 
     postgres:
       enabled: false
       host: "postgres-rw.postgres.svc.cluster.local"
       port: 5432
-      db: "simple-core"
-      user: "simple-core"
-      existingSecret: "simple-core-secrets"
-      secretKey: "POSTGRES_PASSWORD"
+      db: "simple-console"
+      user: "simple-console"
+      existingSecret: "simple-console-db-credentials"
+      secretKey: "password"
       sslmode: "disable"
 
     redis:
       enabled: false
       addr: "redis-master.redis.svc.cluster.local:6379"
-      existingSecret: "simple-core-secrets"
+      existingSecret: "simple-console-secrets"
       secretKey: "REDIS_PASSWORD"

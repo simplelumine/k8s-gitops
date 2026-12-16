@@ -37,13 +37,13 @@ spec:
 apiVersion: postgresql.cnpg.io/v1
 kind: Database
 metadata:
-  name: simple-core-db
+  name: simple-console-db
   namespace: postgres
 spec:
   cluster:
     name: postgres
-  name: simple-core
-  owner: simple-core
+  name: simple-console
+  owner: simple-console
 
 ---
 apiVersion: postgresql.cnpg.io/v1

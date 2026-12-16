@@ -89,7 +89,7 @@ spec:
 apiVersion: external-secrets.io/v1
 kind: ExternalSecret
 metadata:
-  name: simple-core-db-secret-sync
+  name: simple-console-db-secret-sync
   namespace: postgres
 spec:
   refreshInterval: 1h
@@ -97,13 +97,13 @@ spec:
     name: gcp-store
     kind: ClusterSecretStore
   target:
-    name: simple-core-db-secret
+    name: simple-console-db-secret
     creationPolicy: Owner
     template:
       engineVersion: v2
       data:
-        username: "simple-core"
-        password: '{{ index . "simple-core-password" }}'
+        username: "simple-console"
+        password: '{{ index . "simple-console-password" }}'
   dataFrom:
     - extract:
         key: postgres-secrets

@@ -21,11 +21,11 @@ spec:
         login: true
         passwordSecret:
           name: gatus-db-secret
-      - name: simple-core
+      - name: simple-console
         ensure: present
         login: true
         passwordSecret:
-          name: simple-core-db-secret
+          name: simple-console-db-secret
       - name: simple-id
         ensure: present
         login: true
