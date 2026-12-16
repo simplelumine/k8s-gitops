@@ -44,8 +44,12 @@ spec:
               value: "Always"
             - name: JOB_IMAGE_PULL_SECRET
               value: "image-pull-secret"
-            - name: SIMPLE_API_BASE_URL
-              value: "https://api.simplelumine.dev"
+            - name: SIMPLE_CONSOLE_URL
+              value: "https://console.simplelumine.dev"
+            - name: SIMPLE_ID_ISSUER
+              value: "https://id.simplelumine.dev"
+            - name: SIMPLE_ID_ACTOR_TOKEN_FILE
+              value: "/var/run/secrets/tokens/simple-id-token"
             - name: SIMPLE_CLI_MODEL
               value: "gemini-4-neon"
             - name: SIMPLE_CLI_PRO_MODEL
@@ -62,12 +66,6 @@ spec:
               value: "true"
             - name: SIMPLE_CLI_LUMINE_PERSONA
               value: "true"
-            - name: SIMPLE_API_KEY
-              valueFrom:
-                secretKeyRef:
-                  name: simple-cli-app-secret
-                  key: SIMPLE_API_KEY
-                  optional: true
             - name: GITHUB_APP_ID
               valueFrom:
                 secretKeyRef:
@@ -108,6 +106,18 @@ spec:
               memory: 32Mi
             limits:
               memory: 256Mi
+          volumeMounts:
+            - name: simple-id-actor-token
+              mountPath: /var/run/secrets/tokens
+              readOnly: true
+      volumes:
+        - name: simple-id-actor-token
+          projected:
+            sources:
+              - serviceAccountToken:
+                  path: simple-id-token
+                  expirationSeconds: 3600
+                  audience: https://id.simplelumine.dev
 ---
 apiVersion: v1
 kind: Service
