@@ -1,0 +1,21 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: simple-cli
+  namespace: simple-cli
+spec:
+  interval: 6h
+  chart:
+    spec:
+      chart: simple-cli-chart
+      version: ">=0.2.4"
+      sourceRef:
+        kind: HelmRepository
+        name: simple-cli
+  install:
+    createNamespace: true
+    remediation:
+      retries: 3
+  upgrade:
+    remediation:
+      retries: 3

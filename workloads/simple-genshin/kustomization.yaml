@@ -4,5 +4,5 @@ resources:
   - namespace.yaml
   - eso.yaml
   - data-stores.yaml
-  - server.yaml
-  - sdk.yaml
+  - helmrepository.yaml
+  - helmrelease.yaml

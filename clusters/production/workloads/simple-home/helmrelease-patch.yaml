@@ -1,0 +1,15 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: simple-home
+  namespace: simple-home
+spec:
+  values:
+    imagePullSecrets:
+      - name: image-pull-secret
+    ingress:
+      enabled: true
+      className: traefik
+      host: simplelumine.dev
+      tls:
+        secretName: simple-home-tls

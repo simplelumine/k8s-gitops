@@ -1,0 +1,21 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: simple-docs
+  namespace: simple-docs
+spec:
+  interval: 6h
+  chart:
+    spec:
+      chart: simple-docs-chart
+      version: ">=0.1.2"
+      sourceRef:
+        kind: HelmRepository
+        name: simple-docs
+  install:
+    createNamespace: true
+    remediation:
+      retries: 3
+  upgrade:
+    remediation:
+      retries: 3

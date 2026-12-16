@@ -3,7 +3,7 @@ kind: Kustomization
 resources:
   - ../../../../workloads/simple-genshin
   - app-eso.yaml
-  - ingress.yaml
 
 patches:
   - path: node-affinity-patch.yaml
+  - path: helmrelease-patch.yaml

@@ -1,0 +1,11 @@
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: HelmRepository
+metadata:
+  name: simple-docs
+  namespace: simple-docs
+spec:
+  type: oci
+  interval: 5m
+  url: oci://ghcr.io/simplelumine
+  secretRef:
+    name: image-pull-secret

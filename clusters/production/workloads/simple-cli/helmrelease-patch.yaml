@@ -1,0 +1,23 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: simple-cli
+  namespace: simple-cli
+spec:
+  values:
+    imagePullSecrets:
+      - name: image-pull-secret
+    ingress:
+      enabled: true
+      className: traefik
+      host: cli.simplelumine.dev
+      tls:
+        secretName: simple-cli-tls
+    server:
+      publicBaseUrl: "https://cli.simplelumine.dev"
+      consoleUrl: "https://console.simplelumine.dev"
+      oidc:
+        issuerUrl: "https://id.simplelumine.dev"
+        audience: "https://id.simplelumine.dev"
+      githubApp:
+        existingSecret: "simple-cli-app-secret"
