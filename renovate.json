@@ -36,6 +36,12 @@
 
   "packageRules": [
     {
+      "description": "Flux notification Alert/Provider remain on v1beta3 (only Receiver is v1)",
+      "matchManagers": ["kubernetes"],
+      "matchPackageNames": ["Alert", "Provider"],
+      "enabled": false
+    },
+    {
       "description": "Disable updates for open-webui (pin to stable old UI)",
       "matchPackageNames": [
         "open-webui",
