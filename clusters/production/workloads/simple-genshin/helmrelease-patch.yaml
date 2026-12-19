@@ -12,9 +12,6 @@ spec:
       enabled: true
       className: traefik
       host: genshin.simplelumine.dev
-      annotations:
-        external-dns.kubernetes.io/target: lax-eg-01.simplelumine.dev
-        external-dns.kubernetes.io/cloudflare-proxied: "false"
       tls:
         secretName: simple-genshin-tls
     sdk:
