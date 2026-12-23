@@ -57,3 +57,27 @@ spec:
   name: simple-id
   owner: simple-id
 
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: simple-live-db
+  namespace: postgres
+spec:
+  cluster:
+    name: postgres
+  name: simple-live
+  owner: simple-live
+
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: simple-money-db
+  namespace: postgres
+spec:
+  cluster:
+    name: postgres
+  name: simple-money
+  owner: simple-money
+

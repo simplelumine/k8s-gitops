@@ -85,6 +85,12 @@ spec:
       namespace: simple-id
     - kind: HelmRelease
       name: "*"
+      namespace: simple-live
+    - kind: HelmRelease
+      name: "*"
+      namespace: simple-money
+    - kind: HelmRelease
+      name: "*"
       namespace: tailscale
     - kind: HelmRelease
       name: "*"

@@ -1,0 +1,41 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: simple-money
+  namespace: simple-money
+spec:
+  values:
+    imagePullSecrets:
+      - name: image-pull-secret
+
+    ingress:
+      enabled: true
+      className: traefik
+      host: money.simplelumine.dev
+      tls:
+        secretName: money-simplelumine-dev-tls
+
+    probes:
+      enabled: true
+
+    oidc:
+      issuerUrl: "https://id.simplelumine.dev"
+      clientId: "simple-money"
+      existingSecret: "simple-money-secrets"
+      secretKey: "OIDC_CLIENT_SECRET"
+
+    console:
+      url: "https://console.simplelumine.dev"
+
+    market:
+      refreshIntervalMinutes: 15
+
+    postgres:
+      enabled: false
+      host: "postgres-rw.postgres.svc.cluster.local"
+      port: 5432
+      db: "simple-money"
+      user: "simple-money"
+      existingSecret: "simple-money-db-credentials"
+      secretKey: "password"
+      sslmode: "disable"

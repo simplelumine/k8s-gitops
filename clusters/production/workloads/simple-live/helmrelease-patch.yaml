@@ -1,0 +1,38 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: simple-live
+  namespace: simple-live
+spec:
+  values:
+    imagePullSecrets:
+      - name: image-pull-secret
+
+    ingress:
+      enabled: true
+      className: traefik
+      host: live.simplelumine.dev
+      tls:
+        secretName: live-simplelumine-dev-tls
+
+    probes:
+      enabled: true
+
+    oidc:
+      issuerUrl: "https://id.simplelumine.dev"
+      clientId: "simple-live"
+      existingSecret: "simple-live-secrets"
+      secretKey: "OIDC_CLIENT_SECRET"
+
+    console:
+      url: "https://console.simplelumine.dev"
+
+    postgres:
+      enabled: false
+      host: "postgres-rw.postgres.svc.cluster.local"
+      port: 5432
+      db: "simple-live"
+      user: "simple-live"
+      existingSecret: "simple-live-db-credentials"
+      secretKey: "password"
+      sslmode: "disable"

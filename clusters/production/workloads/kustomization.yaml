@@ -5,6 +5,8 @@ resources:
   - simple-gemini
   - simple-console
   - simple-cli
+  - simple-live
+  - simple-money
   - simple-home
   - simple-docs
   - simple-genshin

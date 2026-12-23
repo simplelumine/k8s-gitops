@@ -31,4 +31,14 @@ spec:
         login: true
         passwordSecret:
           name: simple-id-db-secret
+      - name: simple-live
+        ensure: present
+        login: true
+        passwordSecret:
+          name: simple-live-db-secret
+      - name: simple-money
+        ensure: present
+        login: true
+        passwordSecret:
+          name: simple-money-db-secret
 
