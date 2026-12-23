@@ -67,7 +67,7 @@ spec:
 apiVersion: external-secrets.io/v1
 kind: ExternalSecret
 metadata:
-  name: gatus-db-secret-sync
+  name: simple-home-db-secret-sync
   namespace: postgres
 spec:
   refreshInterval: 1h
@@ -75,13 +75,13 @@ spec:
     name: gcp-store
     kind: ClusterSecretStore
   target:
-    name: gatus-db-secret
+    name: simple-home-db-secret
     creationPolicy: Owner
     template:
       engineVersion: v2
       data:
-        username: "gatus"
-        password: '{{ index . "gatus-password" }}'
+        username: "simple-home"
+        password: '{{ index . "simple-home-password" }}'
   dataFrom:
     - extract:
         key: postgres-secrets

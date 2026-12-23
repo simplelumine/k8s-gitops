@@ -16,11 +16,11 @@ spec:
         login: true
         passwordSecret:
           name: vaultwarden-db-secret
-      - name: gatus
+      - name: simple-home
         ensure: present
         login: true
         passwordSecret:
-          name: gatus-db-secret
+          name: simple-home-db-secret
       - name: simple-console
         ensure: present
         login: true

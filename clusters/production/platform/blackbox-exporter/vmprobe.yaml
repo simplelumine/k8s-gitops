@@ -16,7 +16,7 @@ spec:
         - "https://id.simplelumine.dev/readyz"
         - "https://monitor.simplelumine.dev"
         - "https://k8s.simplelumine.dev"
-        - "https://status.simplelumine.dev"
+        - "https://simplelumine.dev/status"
         - "https://vault.simplelumine.dev"
         - "https://chat.simplelumine.dev"
         - "https://gemini.simplelumine.dev"

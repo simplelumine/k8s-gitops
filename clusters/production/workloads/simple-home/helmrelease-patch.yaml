@@ -13,3 +13,12 @@ spec:
       host: simplelumine.dev
       tls:
         secretName: simple-home-tls
+
+    postgres:
+      host: "postgres-rw.postgres.svc.cluster.local"
+      port: 5432
+      db: "simple-home"
+      user: "simple-home"
+      existingSecret: "simple-home-db-credentials"
+      secretKey: "password"
+      sslmode: "disable"

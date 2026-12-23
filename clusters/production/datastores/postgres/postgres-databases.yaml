@@ -25,13 +25,13 @@ spec:
 apiVersion: postgresql.cnpg.io/v1
 kind: Database
 metadata:
-  name: gatus-db
+  name: simple-home-db
   namespace: postgres
 spec:
   cluster:
     name: postgres
-  name: gatus
-  owner: gatus
+  name: simple-home
+  owner: simple-home
 
 ---
 apiVersion: postgresql.cnpg.io/v1
