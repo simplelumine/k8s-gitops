@@ -29,14 +29,10 @@ spec:
     persistence:
       enabled: false
 
+    # Public traffic terminates TLS on lax-eg-01 and reaches cluster Traefik over
+    # WireGuard via the open-webui-edge IngressRoute (DNS is managed manually).
     ingress:
-      enabled: true
-      class: traefik
-      annotations:
-        cert-manager.io/cluster-issuer: letsencrypt-prod
-      host: chat.simplelumine.dev
-      tls: true
-      existingSecret: open-webui-tls
+      enabled: false
 
     commonEnvVars:
       - name: OFFLINE_MODE

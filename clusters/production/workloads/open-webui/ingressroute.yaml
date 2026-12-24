@@ -7,7 +7,7 @@ spec:
   entryPoints:
     - websecure
   routes:
-    - match: Host(`chat-lax.simplelumine.dev`)
+    - match: Host(`chat.simplelumine.dev`)
       kind: Rule
       services:
         - name: open-webui
