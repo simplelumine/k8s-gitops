@@ -26,7 +26,7 @@ spec:
     spec:
       containers:
         - name: xray
-          image: teddysun/xray:latest
+          image: teddysun/xray:26.12.22
           command: ["/bin/sh", "/entrypoint/entrypoint.sh"]
           envFrom:
             - secretRef:
@@ -114,7 +114,7 @@ spec:
     spec:
       containers:
         - name: xray
-          image: teddysun/xray:latest
+          image: teddysun/xray:26.12.22
           command: ["/bin/sh", "/entrypoint/entrypoint.sh"]
           envFrom:
             - secretRef:
@@ -202,7 +202,7 @@ spec:
     spec:
       containers:
         - name: xray
-          image: teddysun/xray:latest
+          image: teddysun/xray:26.12.22
           command: ["/bin/sh", "/entrypoint/entrypoint.sh"]
           envFrom:
             - secretRef:
@@ -290,7 +290,7 @@ spec:
     spec:
       containers:
         - name: xray
-          image: teddysun/xray:latest
+          image: teddysun/xray:26.12.22
           command: ["/bin/sh", "/entrypoint/entrypoint.sh"]
           envFrom:
             - secretRef:
@@ -378,7 +378,7 @@ spec:
     spec:
       containers:
         - name: xray
-          image: teddysun/xray:latest
+          image: teddysun/xray:26.12.22
           command: ["/bin/sh", "/entrypoint/entrypoint.sh"]
           envFrom:
             - secretRef:
