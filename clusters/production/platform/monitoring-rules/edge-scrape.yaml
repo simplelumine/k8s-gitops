@@ -15,12 +15,3 @@ spec:
         node: "lax-eg-01"
         region: "los-angeles"
         node_type: "edge"
-
-    - targets:
-        - "10.10.2.2:9100"
-      interval: "60s"
-      labels:
-        instance: "tyo-eg-01"
-        node: "tyo-eg-01"
-        region: "tokyo"
-        node_type: "edge"
