@@ -49,19 +49,11 @@ data:
         {
           "protocol": "vless",
           "settings": {
-            "vnext": [
-              {
-                "address": "${SERVER}",
-                "port": ${PORT},
-                "users": [
-                  {
-                    "id": "${UUID}",
-                    "flow": "xtls-rprx-vision",
-                    "encryption": "none"
-                  }
-                ]
-              }
-            ]
+            "address": "${SERVER}",
+            "port": ${PORT},
+            "id": "${UUID}",
+            "flow": "xtls-rprx-vision",
+            "encryption": "none"
           },
           "streamSettings": {
             "network": "tcp",
