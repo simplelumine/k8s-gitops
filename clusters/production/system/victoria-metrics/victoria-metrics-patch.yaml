@@ -121,11 +121,6 @@ spec:
             hosts:
               - monitor.simplelumine.dev
 
-      # service:
-      #   annotations:
-      #     tailscale.com/expose: "true"
-      #     tailscale.com/hostname: "victoria-metrics"
-
       # Inject secret values as Environment Variables
       envFromSecret: victoria-metrics-auth
 
