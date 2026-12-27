@@ -38,9 +38,14 @@ stringData:
       repeat_interval: 4h
       receiver: 'discord-notifications'
       routes:
+        # Dead man's switch: the always-firing Watchdog pings an external
+        # heartbeat check every minute; silence there means alerting is down.
         - matchers:
             - alertname = "Watchdog"
-          receiver: 'null'
+          receiver: 'heartbeat'
+          group_wait: 0s
+          group_interval: 1m
+          repeat_interval: 1m
         - matchers:
             - alertname = "InfoInhibitor"
           receiver: 'null'
@@ -51,6 +56,10 @@ stringData:
 
     receivers:
       - name: 'null'
+      - name: 'heartbeat'
+        webhook_configs:
+          - url_file: /etc/vm/secrets/discord-webhook/watchdog-url
+            send_resolved: false
       - name: 'discord-notifications'
         discord_configs:
           # VM operator mounts spec.secrets at /etc/vm/secrets/<name>/ (not /etc/alertmanager/secrets/)
