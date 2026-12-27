@@ -14,7 +14,7 @@ spec:
 
     initContainers:
       - name: fetch-flux-plugin
-        image: ghcr.io/headlamp-k8s/headlamp-plugin-flux:latest
+        image: ghcr.io/headlamp-k8s/headlamp-plugin-flux:v0.7.0
         imagePullPolicy: IfNotPresent
         command: ["/bin/sh", "-c"]
         args: ["mkdir -p /headlamp/plugins && cp -r /plugins/* /headlamp/plugins/ 2>/dev/null || true"]
@@ -22,14 +22,6 @@ spec:
           - name: plugins-dir
             mountPath: /headlamp/plugins
 
-      - name: fetch-cert-manager-plugin
-        image: ghcr.io/headlamp-k8s/headlamp-plugin-cert-manager:latest
-        imagePullPolicy: IfNotPresent
-        command: ["/bin/sh", "-c"]
-        args: ["mkdir -p /headlamp/plugins && cp -r /plugins/* /headlamp/plugins/ 2>/dev/null || true"]
-        volumeMounts:
-          - name: plugins-dir
-            mountPath: /headlamp/plugins
 
 
     volumeMounts:
