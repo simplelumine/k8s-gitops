@@ -79,11 +79,7 @@ spec:
 
     grafana:
       nodeSelector:
-        node-role.kubernetes.io/observability: "true"
-      tolerations:
-        - key: "node-role.kubernetes.io/observability"
-          operator: "Exists"
-          effect: "NoSchedule"
+        kubernetes.io/hostname: slc-wk-01
       resources:
         requests:
           cpu: 20m
@@ -148,7 +144,7 @@ spec:
           allow_assign_grafana_admin: true
 
 
-    # Pin all monitoring components to the observability node
+    # Pin all monitoring components to slc-wk-01 (vmsingle uses local-path storage there)
     vmsingle:
       spec:
         retentionPeriod: "30d"
@@ -159,31 +155,19 @@ spec:
           limits:
             memory: "768Mi"
         nodeSelector:
-          node-role.kubernetes.io/observability: "true"
-        tolerations:
-          - key: "node-role.kubernetes.io/observability"
-            operator: "Exists"
-            effect: "NoSchedule"
+          kubernetes.io/hostname: slc-wk-01
 
     vmagent:
       spec:
         scrapeInterval: "40s"
         nodeSelector:
-          node-role.kubernetes.io/observability: "true"
-        tolerations:
-          - key: "node-role.kubernetes.io/observability"
-            operator: "Exists"
-            effect: "NoSchedule"
+          kubernetes.io/hostname: slc-wk-01
 
     vmalert:
       spec:
         evaluationInterval: "60s"
         nodeSelector:
-          node-role.kubernetes.io/observability: "true"
-        tolerations:
-          - key: "node-role.kubernetes.io/observability"
-            operator: "Exists"
-            effect: "NoSchedule"
+          kubernetes.io/hostname: slc-wk-01
 
     alertmanager:
       spec:
@@ -191,8 +175,4 @@ spec:
         secrets:
           - discord-webhook
         nodeSelector:
-          node-role.kubernetes.io/observability: "true"
-        tolerations:
-          - key: "node-role.kubernetes.io/observability"
-            operator: "Exists"
-            effect: "NoSchedule"
+          kubernetes.io/hostname: slc-wk-01

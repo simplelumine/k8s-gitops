@@ -6,11 +6,7 @@ metadata:
 spec:
   values:
     nodeSelector:
-      node-role.kubernetes.io/observability: "true"
-    tolerations:
-      - key: "node-role.kubernetes.io/observability"
-        operator: "Exists"
-        effect: "NoSchedule"
+      kubernetes.io/hostname: slc-wk-01
     resources:
       requests:
         cpu: 10m
