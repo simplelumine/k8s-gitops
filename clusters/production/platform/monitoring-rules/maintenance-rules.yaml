@@ -1,0 +1,54 @@
+# Host maintenance and image hygiene alerts.
+#
+# APT metrics are exported to node_exporter's textfile collector by Ansible's
+# common role (/usr/local/bin/apt-health-metrics.sh on cluster and edge nodes).
+# PodUsingLatestImage checks image_spec (declared Pod spec) rather than image
+# so a pinned tag sharing a digest with a cached :latest tag never false-fires.
+apiVersion: operator.victoriametrics.com/v1beta1
+kind: VMRule
+metadata:
+  name: maintenance-rules
+  namespace: monitoring
+spec:
+  groups:
+    - name: maintenance.rules
+      interval: 60s
+      rules:
+        - alert: AptUpgradesPendingTooLong
+          expr: apt_upgrades_pending > 0
+          for: 72h
+          labels:
+            severity: warning
+          annotations:
+            summary: "{{ $labels.instance }} has pending APT upgrades for >3d"
+            description: "{{ $value }} APT packages on {{ $labels.instance }} have remained upgradable for over 72 hours; unattended-upgrades may be failing or holding packages."
+
+        - alert: AptUpdateStale
+          expr: time() - apt_last_update_timestamp_seconds > 72 * 3600
+          for: 1h
+          labels:
+            severity: warning
+          annotations:
+            summary: "APT package index on {{ $labels.instance }} is stale"
+            description: "APT periodic update on {{ $labels.instance }} has not succeeded for {{ $value | humanizeDuration }}."
+
+        - alert: NodeRebootRequired
+          expr: node_reboot_required == 1
+          for: 168h
+          labels:
+            severity: warning
+          annotations:
+            summary: "{{ $labels.instance }} has required a reboot for >7d"
+            description: "Node {{ $labels.instance }} has a pending reboot flag or newer installed kernel for over 7 days; schedule a rolling reboot."
+
+        - alert: PodUsingLatestImage
+          expr: |
+            (kube_pod_container_info{image_spec=~".*:latest|(.*/)?[^/:@]+"} == 1)
+            or
+            (kube_pod_init_container_info{image_spec=~".*:latest|(.*/)?[^/:@]+"} == 1)
+          for: 15m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Pod {{ $labels.namespace }}/{{ $labels.pod }} uses unpinned image"
+            description: "Container {{ $labels.container }} in {{ $labels.namespace }}/{{ $labels.pod }} uses {{ $labels.image_spec }}; pin an explicit tag or digest."

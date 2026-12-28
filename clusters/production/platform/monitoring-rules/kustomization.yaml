@@ -5,3 +5,4 @@ resources:
   - xray-dashboard.yaml
   - cnpg.yaml
   - flux-alerts.yaml
+  - maintenance-rules.yaml
