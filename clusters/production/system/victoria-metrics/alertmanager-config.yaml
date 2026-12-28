@@ -65,3 +65,6 @@ stringData:
           # VM operator mounts spec.secrets at /etc/vm/secrets/<name>/ (not /etc/alertmanager/secrets/)
           - webhook_url_file: /etc/vm/secrets/discord-webhook/webhook-url
             send_resolved: true
+            # Compact format: one title line plus one summary line per alert
+            title: '{{ if eq .Status "firing" }}🔥{{ else }}✅{{ end }} {{ .CommonLabels.alertname }} ({{ .CommonLabels.severity }}){{ if gt (len .Alerts) 1 }} ×{{ len .Alerts }}{{ end }}'
+            message: '{{ range .Alerts }}• {{ if .Annotations.summary }}{{ .Annotations.summary }}{{ else }}{{ .Labels.alertname }} {{ .Labels.instance }}{{ end }}{{ "\n" }}{{ end }}'
